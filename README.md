@@ -15,16 +15,26 @@ Analysis of delayed and cost-overrun central-sector infrastructure projects usin
 - **Source:** MoSPI Flash Report on Central Sector Infrastructure Projects (October 2026), published via the PAIMANA portal (paimana-proj.mospi.gov.in)
 - **Report PDF:** [FlashReport_October_2026](https://mospi.gov.in/uploads/publications_reports/publications_reports1795599340535_d31dd174-d306-4bed-af38-0f3cfb1750aa_FlashReport_October_2026_%281%29_.pdf)
 - **Used:** Table 6 "All Ongoing Projects" (pages 56-157), 1,862 projects
-- Raw PDF in `data/raw/`, cleaned files in `data/processed/`
+- **Raw PDF:** `data/raw/` | **Cleaned dataset:** `data/processed/paimana_projects_clean.csv` (1,862 rows × 23 columns)
+- **Scope:** central-sector projects of Rs 150 crore and above only, not all Indian infrastructure. The report notes that projects with revised cost under Rs 150 crore may be under reconciliation.
 
-**Caveats**
-- Covers only central-sector projects of Rs 150 crore and above, not all Indian infrastructure.
-- Rows span multiple lines in the PDF, revised values sit in brackets, and "(-)" means no revised value, so extraction needs careful cleaning.
-- The report notes that projects with revised cost under Rs 150 crore may be under reconciliation.
+### How it was extracted
+Code: `notebooks/pdf_extract.ipynb`
+- `pdfplumber` extracted the table page by page
+- Rows with a numeric Sl.No are projects; heading rows set the current ministry and sector; "Total (n)" rows were skipped
+- Multi-line cells were split into original value vs bracketed revised value (cost, dates, completion date)
+- "(-)" and "NA" became missing values; commas and brackets were removed; dates were parsed as MM/YYYY
+- The project cell was split into project name, agency and project code
+
+### Validation
+- 1,862 rows, Sl.No 1-1862 all unique, project codes all unique
+- For all 30 ministry/sector groups, project count, original cost, revised cost and expenditure **match the PDF's own "Total (n)" rows exactly**
+- Grand totals: original cost Rs 3,482,840.04 crore; revised cost Rs 3,811,291.87 crore
+- Covers 17 ministries/departments, 21 sector names and 30 ministry-sector groups
 
 ## Plan
-- [ ] Extract Table 6 from the PDF to CSV (pdfplumber)
-- [ ] Clean the data (pandas)
+- [x] Extract Table 6 from the PDF to CSV (pdfplumber)
+- [x] Clean the data (pandas)
 - [ ] Analysis and charts → `notebooks/`
 - [ ] Power BI dashboard → `dashboard/`
 - [ ] 5-slide consulting-style deck → `deck/`
