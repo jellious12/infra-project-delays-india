@@ -63,6 +63,19 @@ Costs are in Rs crore. Dates are month-level (day set to 1).
 
 Flags mark questionable rows. Nothing was deleted or invented.
 
+### Data-quality notes
+1. **All projects are ongoing.** "Revised DoC" is a revised target date, not an actual completion.
+2. **Dates are month-level only** (day set to 1).
+3. **7 projects have no approval date** (source says NA).
+4. **Revised completion dates:** 1,494 projects have one. 368 do not: 319 are not yet due (original date Oct 2026 or later), 48 are past their original date with no revised date (possible hidden delays), and 1 has an unknown original date. Reference date: 1 Oct 2026 (`date_group`).
+5. **3 implausible source dates** were set to missing and flagged in `date_flag`: Sl.No 148 (original DoC 12/2056), Sl.No 578 (original DoC 01/1900), Sl.No 666 (start date 01/1900). Costs for these rows were kept.
+6. **Delay** is available for 1,493 projects. 39 have a revised date earlier than the original; 9 of them are below -24 months and flagged in `delay_flag` (e.g. Sl.No 689, 604, 580, with revised dates in 2008/2015 for projects still ongoing).
+7. **Cost changes:** revised cost is higher than original for 508 projects, equal for 1,035 and lower for 319. 21 projects with a change below -50% are flagged in `cost_flag` (e.g. Sl.No 613: Rs 2,565 crore to Rs 49.78 crore). The thresholds (-24 months, -50%) are my own judgment calls, not official.
+8. **49 projects have expenditure above revised cost.** 4 projects have original cost under Rs 150 crore (the PDF footnote says such figures may be under reconciliation).
+9. **122 projects are at 0% progress.**
+10. **Agency names are not standardised** in the source (193 distinct spellings, some are the same department written two ways).
+11. **Approach:** flag, never delete or invent values. Results will be reported with and without flagged rows.
+
 ## Plan
 - [x] Extract Table 6 from the PDF to CSV (pdfplumber)
 - [x] Clean the data (pandas)
