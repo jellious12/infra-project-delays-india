@@ -105,8 +105,6 @@ pip install -r requirements.txt
 (Mac/Linux: `source .venv/bin/activate`)
 
 Then open `notebooks/pdf_extract.ipynb` and run all cells. It reads the PDF from `data/raw/` and regenerates `data/processed/paimana_projects_clean.csv`.
-```
-Open `notebooks/` and run in order.
 
 ## Author
 Jagan G Nair, Civil Engineering, IIT Hyderabad
