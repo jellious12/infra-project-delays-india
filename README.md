@@ -54,7 +54,7 @@ Costs are in Rs crore. Dates are month-level (day set to 1).
 | `delay_months` | `rev_doc` minus `orig_doc`, in months |
 | `cost_overrun_cr` | `rev_cost` minus `orig_cost` |
 | `cost_overrun_pct` | Cost overrun as % of `orig_cost` |
-| `date_group` | Completion-date status as of 1 Oct 2026 (has a revised date / not yet due / past original date with no revised date) |
+| `date_group` | Completion-date status as of 1 Oct 2026: has revised date / no revised date, not yet due / no revised date, past original date / no revised date, original date unknown |
 | `date_flag` | Marks rows where an implausible source date was set to missing |
 | `delay_flag` | Marks delays below -24 months (revised date far earlier than original) |
 | `cost_flag` | Marks cost changes below -50% |
