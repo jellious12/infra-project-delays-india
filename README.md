@@ -3,9 +3,7 @@
 Analysis of delayed and cost-overrun central-sector infrastructure projects using MoSPI data.
 
 ## Key Findings
-- [Finding 1 with a number, e.g. "X% of projects are delayed, avg Y months"]
-- [Finding 2]
-- [Finding 3]
+_Analysis in progress. Findings will be added once Q1 and Q2 are answered._
 
 ## Business Question
 1. Which sectors and ministries have the biggest cost overruns (in Rs and %)?
@@ -85,11 +83,28 @@ Flags mark questionable rows. Nothing was deleted or invented.
 - [ ] 1-page "so what" memo → `memo/`
 
 ## Repo Structure
-data/raw, data/processed, notebooks, dashboard, deck, memo
+```
+infra-overruns/
+├── data/
+│   ├── raw/          original MoSPI Flash Report PDF
+│   └── processed/    cleaned dataset (CSV)
+├── notebooks/        extraction and analysis notebooks
+├── dashboard/        Power BI dashboard (planned)
+├── deck/             5-slide deck (planned)
+├── memo/             1-page memo (planned)
+├── requirements.txt
+└── README.md
+```
 
 ## How to Run
 ```
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
+```
+(Mac/Linux: `source .venv/bin/activate`)
+
+Then open `notebooks/pdf_extract.ipynb` and run all cells. It reads the PDF from `data/raw/` and regenerates `data/processed/paimana_projects_clean.csv`.
 ```
 Open `notebooks/` and run in order.
 
