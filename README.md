@@ -35,7 +35,7 @@ data/raw, data/processed, notebooks, dashboard, deck, memo
 
 ## How to Run
 ```
-pip install pandas matplotlib jupyter pdfplumber
+pip install -r requirements.txt
 ```
 Open `notebooks/` and run in order.
 
