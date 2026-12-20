@@ -32,6 +32,37 @@ Code: `notebooks/pdf_extract.ipynb`
 - Grand totals: original cost Rs 3,482,840.04 crore; revised cost Rs 3,811,291.87 crore
 - Covers 17 ministries/departments, 21 sector names and 30 ministry-sector groups
 
+### Data dictionary (`paimana_projects_clean.csv`)
+Costs are in Rs crore. Dates are month-level (day set to 1).
+
+| Column | Meaning |
+|---|---|
+| `page` | PDF page the row came from |
+| `sl_no` | Serial number in Table 6 (1-1862) |
+| `ministry` | Ministry/department |
+| `sector` | Sector |
+| `project_name` | Project name |
+| `agency` | Implementing agency (spellings not standardised in the source) |
+| `project_code` | Project code |
+| `state` | State(s) / location |
+| `approval_date` | Date of approval |
+| `start_date` | Date of start |
+| `orig_doc` | Original date of completion |
+| `rev_doc` | Revised date of completion (a revised target, not an actual completion) |
+| `orig_cost` | Original cost |
+| `rev_cost` | Revised cost |
+| `expenditure` | Expenditure so far |
+| `progress` | Physical progress (%) |
+| `delay_months` | `rev_doc` minus `orig_doc`, in months |
+| `cost_overrun_cr` | `rev_cost` minus `orig_cost` |
+| `cost_overrun_pct` | Cost overrun as % of `orig_cost` |
+| `date_group` | Completion-date status as of 1 Oct 2026 (has a revised date / not yet due / past original date with no revised date) |
+| `date_flag` | Marks rows where an implausible source date was set to missing |
+| `delay_flag` | Marks delays below -24 months (revised date far earlier than original) |
+| `cost_flag` | Marks cost changes below -50% |
+
+Flags mark questionable rows. Nothing was deleted or invented.
+
 ## Plan
 - [x] Extract Table 6 from the PDF to CSV (pdfplumber)
 - [x] Clean the data (pandas)
